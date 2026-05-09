@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Documentation — Easyorgtv</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../assets/style.css"/>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="logo"><span class="logo-icon">📡</span><span class="logo-text">Easy<strong>org</strong>tv</span></a>
+    <nav class="main-nav">
+      <a href="../index.html" class="nav-link">Channels</a>
+      <a href="index.html" class="nav-link active">Docs</a>
+      <a href="faq.html" class="nav-link">FAQ</a>
+      <a href="guide.html" class="nav-link">Guide</a>
+    </nav>
+    <div class="header-actions">
+      <a href="https://github.com/Easyorgtv/easyorgtv" target="_blank" class="btn-outline">⭐ GitHub</a>
+    </div>
+  </div>
+</header>
+
+<div class="docs-layout">
+  <aside class="docs-sidebar">
+    <div class="docs-nav-title">Documentation</div>
+    <nav class="docs-nav">
+      <a href="index.html" class="active">📖 Overview</a>
+      <a href="guide.html">🚀 Quick Start</a>
+      <a href="api.html">🔌 API Reference</a>
+      <a href="faq.html">❓ FAQ</a>
+      <a href="terms.html">📜 Terms of Service</a>
+      <a href="privacy.html">🔒 Privacy Policy</a>
+      <a href="dmca.html">⚖ DMCA / Takedown</a>
+      <a href="disclaimer.html">⚠ Disclaimer</a>
+    </nav>
+  </aside>
+
+  <article class="docs-content">
+    <h1>📡 Easyorgtv Documentation</h1>
+    <p class="page-meta">Last updated: 2024 · Version 1.0.0</p>
+
+    <h2>What is Easyorgtv?</h2>
+    <p>Easyorgtv is an open-source, client-side IPTV discovery and browsing platform. Unlike traditional IPTV services with fixed channel databases, Easyorgtv uses a live <strong>Discovery Engine</strong> that crawls publicly available M3U playlists from across the internet and aggregates them into a searchable, filterable interface — all running entirely in your browser.</p>
+
+    <div class="callout info">ℹ Easyorgtv does not host, store, or distribute any video content. It discovers and indexes publicly accessible streams that already exist on the internet.</div>
+
+    <h2>Core Features</h2>
+    <ul>
+      <li><strong>Live Discovery Engine</strong> — fetches and parses M3U/M3U8 playlists from public sources in real-time</li>
+      <li><strong>Universal Search</strong> — search by channel name, country, category, or keyword</li>
+      <li><strong>Smart Filters</strong> — filter by country, category, and online status</li>
+      <li><strong>Built-in Player</strong> — HLS/M3U8 playback directly in the browser</li>
+      <li><strong>M3U Export</strong> — download playlists for VLC, Kodi, Jellyfin, and any IPTV player</li>
+      <li><strong>Custom Source Import</strong> — add your own M3U source URLs</li>
+      <li><strong>Zero Server</strong> — 100% client-side, no backend required</li>
+      <li><strong>Local Storage</strong> — discovered channels persist in your browser between sessions</li>
+      <li><strong>Dark / Light Theme</strong> — adapts to your preference</li>
+    </ul>
+
+    <h2>Project Structure</h2>
+    <pre><code>easyorgtv/
+├── index.html            # Main app entry point
+├── assets/
+│   ├── style.css         # Main stylesheet
+│   ├── app.js            # Discovery engine + UI logic
+│   └── favicon.svg
+├── streams/
+│   ├── index.m3u         # Generated: all channels
+│   └── [country].m3u     # Generated: per-country
+├── scripts/
+│   ├── crawl.js          # Node.js discovery script
+│   ├── validate.js       # Stream URL validator
+│   ├── generate.js       # M3U playlist generator
+│   └── format.js         # Channel data formatter
+├── docs/
+│   ├── index.html        # This page
+│   ├── guide.html        # Quick start guide
+│   ├── api.html          # API reference
+│   ├── faq.html          # FAQ
+│   ├── terms.html        # Terms of service
+│   ├── privacy.html      # Privacy policy
+│   ├── dmca.html         # DMCA / Takedown
+│   └── disclaimer.html   # Disclaimer
+└── README.md             # GitHub readme</code></pre>
+
+    <h2>Discovery Engine Architecture</h2>
+    <p>The discovery engine works in three stages:</p>
+    <ol>
+      <li><strong>Fetch</strong> — retrieves M3U/M3U8 playlist files from public sources via CORS proxies</li>
+      <li><strong>Parse</strong> — extracts channel metadata from <code>#EXTINF</code> directives (name, country, category, logo, URL)</li>
+      <li><strong>Deduplicate</strong> — removes duplicate entries based on stream URL fingerprinting</li>
+    </ol>
+
+    <h2>Supported Stream Formats</h2>
+    <table>
+      <tr><th>Format</th><th>Extension</th><th>Support</th></tr>
+      <tr><td>M3U Playlist</td><td>.m3u</td><td>✅ Full</td></tr>
+      <tr><td>M3U8 / HLS</td><td>.m3u8</td><td>✅ Full</td></tr>
+      <tr><td>Extended M3U</td><td>.m3u + #EXTINF</td><td>✅ Full</td></tr>
+      <tr><td>RTMP</td><td>rtmp://</td><td>⚠ External player</td></tr>
+      <tr><td>RTSP</td><td>rtsp://</td><td>⚠ External player</td></tr>
+      <tr><td>MMS</td><td>mms://</td><td>❌ Not supported</td></tr>
+    </table>
+
+    <h2>Browser Compatibility</h2>
+    <table>
+      <tr><th>Browser</th><th>HLS Playback</th><th>Discovery</th></tr>
+      <tr><td>Chrome / Edge</td><td>✅ Native</td><td>✅</td></tr>
+      <tr><td>Firefox</td><td>⚠ Limited</td><td>✅</td></tr>
+      <tr><td>Safari</td><td>✅ Native</td><td>✅</td></tr>
+      <tr><td>Mobile Chrome</td><td>✅ Native</td><td>✅</td></tr>
+      <tr><td>Mobile Safari</td><td>✅ Native</td><td>✅</td></tr>
+    </table>
+
+    <div class="callout warn">⚠ HLS playback in Firefox is limited due to browser codec restrictions. For best results, use Chrome or Safari. Alternatively, copy the stream URL and open it in VLC.</div>
+
+    <h2>Contributing</h2>
+    <p>Easyorgtv is open source and welcomes contributions! You can:</p>
+    <ul>
+      <li>Report broken streams via the in-app 🚩 Report button</li>
+      <li>Submit new M3U sources via <a href="https://github.com/Easyorgtv/easyorgtv/issues" target="_blank">GitHub Issues</a></li>
+      <li>Improve the discovery engine, UI, or documentation via Pull Requests</li>
+      <li>Translate the interface into other languages</li>
+    </ul>
+
+    <h2>License</h2>
+    <p>Easyorgtv is released under the <strong>Unlicense</strong> — this is free and unencumbered software released into the public domain. See <a href="https://unlicense.org" target="_blank">unlicense.org</a> for details.</p>
+  </article>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-bottom container">
+    <p>© 2024 Easyorgtv · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="dmca.html">DMCA</a></p>
+  </div>
+</footer>
+</body>
+</html>

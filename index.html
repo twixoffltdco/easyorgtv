@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Easyorgtv — Free IPTV Channels From All Over The World</title>
+  <meta name="description" content="Easyorgtv — collection of publicly available IPTV channels discovered from all over the internet. Search, filter, and watch live TV streams."/>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/style.css"/>
+</head>
+<body>
+
+<!-- ═══════════════════ HEADER ═══════════════════ -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">📡</span>
+      <span class="logo-text">Easy<strong>org</strong>tv</span>
+    </a>
+    <nav class="main-nav">
+      <a href="index.html" class="nav-link active">Channels</a>
+      <a href="docs/index.html" class="nav-link">Docs</a>
+      <a href="docs/faq.html" class="nav-link">FAQ</a>
+      <a href="docs/guide.html" class="nav-link">Guide</a>
+    </nav>
+    <div class="header-actions">
+      <button id="themeToggle" class="btn-icon" title="Toggle theme">🌙</button>
+      <a href="https://github.com/Easyorgtv/easyorgtv" target="_blank" class="btn-outline">
+        ⭐ GitHub
+      </a>
+    </div>
+    <button class="burger" id="burger">☰</button>
+  </div>
+</header>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">🌍 Live Discovery Engine</div>
+    <h1 class="hero-title">Free IPTV Channels<br/><span class="accent">From The Entire Internet</span></h1>
+    <p class="hero-sub">Easyorgtv automatically discovers and indexes publicly available IPTV streams worldwide. No fixed list — only what our crawler finds live.</p>
+    <div class="hero-stats" id="heroStats">
+      <div class="stat"><span class="stat-num" id="statTotal">—</span><span class="stat-label">Channels Found</span></div>
+      <div class="stat"><span class="stat-num" id="statCountries">—</span><span class="stat-label">Countries</span></div>
+      <div class="stat"><span class="stat-num" id="statCategories">—</span><span class="stat-label">Categories</span></div>
+      <div class="stat"><span class="stat-num" id="statOnline">—</span><span class="stat-label">Online Now</span></div>
+    </div>
+    <div class="hero-actions">
+      <a href="#channels" class="btn-primary">Browse Channels</a>
+      <a href="#playlists" class="btn-secondary">Get M3U Playlist</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SEARCH & FILTERS ═══════════════════ -->
+<section class="filters-bar" id="channels">
+  <div class="container">
+    <div class="search-row">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search channels, categories, countries..."/>
+        <button id="clearSearch" class="clear-btn" style="display:none">✕</button>
+      </div>
+      <button id="crawlBtn" class="btn-crawl">
+        <span class="crawl-icon">🕷</span> Discover New Streams
+      </button>
+    </div>
+    <div class="filter-row">
+      <select id="filterCountry" class="filter-select">
+        <option value="">🌍 All Countries</option>
+      </select>
+      <select id="filterCategory" class="filter-select">
+        <option value="">📂 All Categories</option>
+      </select>
+      <select id="filterStatus" class="filter-select">
+        <option value="">📶 All Status</option>
+        <option value="online">✅ Online</option>
+        <option value="offline">❌ Offline</option>
+        <option value="unknown">❓ Unknown</option>
+      </select>
+      <select id="sortBy" class="filter-select">
+        <option value="name">Sort: Name</option>
+        <option value="country">Sort: Country</option>
+        <option value="category">Sort: Category</option>
+        <option value="status">Sort: Status</option>
+      </select>
+      <button id="resetFilters" class="btn-reset">Reset</button>
+    </div>
+    <div class="results-info">
+      <span id="resultsCount">Loading channels...</span>
+      <div class="view-toggle">
+        <button id="viewGrid" class="view-btn active" title="Grid view">⊞</button>
+        <button id="viewList" class="view-btn" title="List view">☰</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ CHANNELS GRID ═══════════════════ -->
+<main class="main-content container">
+  <div id="channelsGrid" class="channels-grid"></div>
+  <div id="loadMore" class="load-more-wrap" style="display:none">
+    <button id="loadMoreBtn" class="btn-loadmore">Load More Channels</button>
+  </div>
+  <div id="noResults" class="no-results" style="display:none">
+    <div class="no-results-icon">📡</div>
+    <h3>No channels found</h3>
+    <p>Try different filters or <button class="link-btn" onclick="document.getElementById('resetFilters').click()">reset all filters</button></p>
+  </div>
+  <div id="loadingState" class="loading-state">
+    <div class="spinner"></div>
+    <p>Discovering channels from the internet...</p>
+  </div>
+</main>
+
+<!-- ═══════════════════ PLAYLISTS SECTION ═══════════════════ -->
+<section class="playlists-section" id="playlists">
+  <div class="container">
+    <h2 class="section-title">📋 M3U Playlists</h2>
+    <p class="section-sub">Use these URLs directly in VLC, Kodi, Jellyfin, or any IPTV player.</p>
+    <div class="playlist-cards">
+      <div class="playlist-card">
+        <div class="playlist-icon">🌍</div>
+        <h3>All Channels</h3>
+        <p>Every discovered stream in one playlist</p>
+        <div class="playlist-url" id="playlistAll">streams/index.m3u</div>
+        <div class="playlist-btns">
+          <button class="btn-copy" onclick="copyPlaylist('index')">📋 Copy URL</button>
+          <a class="btn-dl" href="streams/index.m3u" download>⬇ Download</a>
+        </div>
+      </div>
+      <div class="playlist-card" id="dynamicPlaylists"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ PLAYER MODAL ═══════════════════ -->
+<div id="playerModal" class="modal" style="display:none">
+  <div class="modal-backdrop" onclick="closePlayer()"></div>
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title-wrap">
+        <span id="modalFlag">🏳</span>
+        <div>
+          <h2 id="modalTitle">Channel Name</h2>
+          <p id="modalMeta">Category • Country</p>
+        </div>
+      </div>
+      <button class="modal-close" onclick="closePlayer()">✕</button>
+    </div>
+    <div class="player-wrap">
+      <video id="videoPlayer" controls autoplay playsinline class="video-player">
+        Your browser does not support video playback.
+      </video>
+      <div id="playerError" class="player-error" style="display:none">
+        <div class="player-error-icon">⚠️</div>
+        <p>Stream unavailable or requires a dedicated IPTV player.</p>
+        <a id="vlcLink" href="#" class="btn-primary">Open in VLC</a>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button onclick="copyStreamUrl()" class="btn-secondary">📋 Copy Stream URL</button>
+      <a id="m3uLink" href="#" class="btn-outline" download>⬇ Download M3U</a>
+      <button onclick="reportChannel()" class="btn-report">🚩 Report</button>
+    </div>
+    <div class="modal-info" id="modalInfo"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════ CRAWL MODAL ═══════════════════ -->
+<div id="crawlModal" class="modal" style="display:none">
+  <div class="modal-backdrop" onclick="closeCrawl()"></div>
+  <div class="modal-box crawl-box">
+    <div class="modal-header">
+      <h2>🕷 Stream Discovery Engine</h2>
+      <button class="modal-close" onclick="closeCrawl()">✕</button>
+    </div>
+    <div class="crawl-body">
+      <p class="crawl-intro">Easyorgtv discovers IPTV streams from public sources across the internet. Enter a source URL or let the engine search automatically.</p>
+      <div class="crawl-form">
+        <input type="text" id="crawlUrl" class="crawl-input" placeholder="https://example.com/playlist.m3u  (optional)"/>
+        <select id="crawlCountry" class="filter-select">
+          <option value="">Any Country</option>
+        </select>
+        <select id="crawlCategory" class="filter-select">
+          <option value="">Any Category</option>
+          <option value="news">News</option>
+          <option value="sports">Sports</option>
+          <option value="movies">Movies</option>
+          <option value="music">Music</option>
+          <option value="kids">Kids</option>
+          <option value="entertainment">Entertainment</option>
+          <option value="documentary">Documentary</option>
+        </select>
+        <button id="startCrawl" class="btn-primary">Start Discovery</button>
+      </div>
+      <div id="crawlProgress" class="crawl-progress" style="display:none">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <p id="crawlStatus">Initializing crawler...</p>
+        <div id="crawlLog" class="crawl-log"></div>
+      </div>
+      <div id="crawlResults" class="crawl-results" style="display:none">
+        <h3 id="crawlResultTitle"></h3>
+        <div id="crawlResultList" class="crawl-result-list"></div>
+        <button id="importStreams" class="btn-primary">Import All</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer class="site-footer">
+  <div class="footer-inner container">
+    <div class="footer-brand">
+      <span class="logo-text">📡 Easy<strong>org</strong>tv</span>
+      <p>Publicly available IPTV streams discovered from all over the internet. No fixed channel database — powered by our live discovery engine.</p>
+      <div class="footer-social">
+        <a href="https://github.com/Easyorgtv/easyorgtv" target="_blank" class="social-link">GitHub</a>
+        <a href="https://t.me/easyorgtv" target="_blank" class="social-link">Telegram</a>
+        <a href="https://twitter.com/easyorgtv" target="_blank" class="social-link">Twitter/X</a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href="docs/index.html">Documentation</a>
+        <a href="docs/faq.html">FAQ</a>
+        <a href="docs/guide.html">User Guide</a>
+        <a href="docs/api.html">API Reference</a>
+        <a href="https://github.com/Easyorgtv/easyorgtv" target="_blank">GitHub</a>
+      </div>
+      <div class="footer-col">
+        <h4>Playlists</h4>
+        <a href="streams/index.m3u" download>All Channels M3U</a>
+        <a href="streams/index.m3u8" download>All Channels M3U8</a>
+        <a href="streams/" target="_blank">Browse Streams</a>
+        <a href="#playlists">By Country</a>
+        <a href="#playlists">By Category</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="docs/terms.html">Terms of Service</a>
+        <a href="docs/privacy.html">Privacy Policy</a>
+        <a href="docs/dmca.html">DMCA / Takedown</a>
+        <a href="docs/disclaimer.html">Disclaimer</a>
+        <a href="mailto:legal@easyorgtv.net">Legal Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Community</h4>
+        <a href="https://github.com/Easyorgtv/easyorgtv/issues" target="_blank">Report Issue</a>
+        <a href="https://github.com/Easyorgtv/easyorgtv/discussions" target="_blank">Discussions</a>
+        <a href="https://github.com/Easyorgtv/easyorgtv/blob/main/CONTRIBUTING.md" target="_blank">Contributing</a>
+        <a href="docs/faq.html#contact">Contact Us</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom container">
+    <p>© 2024 Easyorgtv. Released under the <a href="https://unlicense.org" target="_blank">Unlicense</a>. Streams are publicly available — we do not host any content.</p>
+    <p class="footer-disclaimer">⚠ Easyorgtv does not host, upload, or distribute any video content. All streams are discovered from publicly accessible internet sources. Users are responsible for compliance with local laws.</p>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

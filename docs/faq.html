@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FAQ — Easyorgtv</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../assets/style.css"/>
+  <style>
+    .faq-item { border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 10px; overflow: hidden; }
+    .faq-q { padding: 16px 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 0.95rem; transition: background var(--transition); }
+    .faq-q:hover { background: var(--bg3); }
+    .faq-a { padding: 0 20px; max-height: 0; overflow: hidden; transition: all 0.3s ease; color: var(--text2); font-size: 0.9rem; line-height: 1.75; }
+    .faq-item.open .faq-a { padding: 0 20px 16px; max-height: 500px; }
+    .faq-arrow { transition: transform 0.3s; }
+    .faq-item.open .faq-arrow { transform: rotate(180deg); }
+    .faq-section-title { font-family: var(--font-mono); font-size: 1rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; margin: 32px 0 12px; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="logo"><span class="logo-icon">📡</span><span class="logo-text">Easy<strong>org</strong>tv</span></a>
+    <nav class="main-nav">
+      <a href="../index.html" class="nav-link">Channels</a>
+      <a href="index.html" class="nav-link">Docs</a>
+      <a href="faq.html" class="nav-link active">FAQ</a>
+      <a href="guide.html" class="nav-link">Guide</a>
+    </nav>
+    <div class="header-actions">
+      <a href="https://github.com/Easyorgtv/easyorgtv" target="_blank" class="btn-outline">⭐ GitHub</a>
+    </div>
+  </div>
+</header>
+
+<div class="docs-layout">
+  <aside class="docs-sidebar">
+    <div class="docs-nav-title">Documentation</div>
+    <nav class="docs-nav">
+      <a href="index.html">📖 Overview</a>
+      <a href="guide.html">🚀 Quick Start</a>
+      <a href="api.html">🔌 API Reference</a>
+      <a href="faq.html" class="active">❓ FAQ</a>
+      <a href="terms.html">📜 Terms of Service</a>
+      <a href="privacy.html">🔒 Privacy Policy</a>
+      <a href="dmca.html">⚖ DMCA / Takedown</a>
+      <a href="disclaimer.html">⚠ Disclaimer</a>
+    </nav>
+  </aside>
+
+  <article class="docs-content">
+    <h1>❓ Frequently Asked Questions</h1>
+    <p class="page-meta">Can't find your answer? <a href="mailto:support@easyorgtv.net">Contact support</a> or open a <a href="https://github.com/Easyorgtv/easyorgtv/issues" target="_blank">GitHub issue</a>.</p>
+
+    <div class="faq-section-title">General</div>
+
+    <div class="faq-item">
+      <div class="faq-q">What is Easyorgtv? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">
+        <p>Easyorgtv is a free, open-source IPTV discovery platform. It automatically finds and indexes publicly available IPTV streams from around the internet, letting you browse, search, and watch them directly in your browser — or export them as M3U playlists for use in any IPTV player.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Is Easyorgtv legal? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">
+        <p>Easyorgtv itself is a search and indexing tool — similar to a search engine. We do not host, upload, or distribute any video content. We only discover and link to streams that are already publicly accessible on the internet. Whether watching a specific stream is legal depends on your local laws and the stream's terms of service. Users are fully responsible for ensuring their use complies with applicable laws.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Is it free to use? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">
+        <p>Yes, completely free. Easyorgtv is open source (Unlicense) and has no subscription, no ads, no account required. You can also self-host it on your own server or run it locally by opening <code>index.html</code> in your browser.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Does Easyorgtv have a mobile app? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">
+        <p>Not yet. However, the website is fully responsive and works great on mobile browsers. You can also add it to your home screen on iOS/Android as a Progressive Web App (PWA). For the best mobile IPTV experience, export a playlist and open it in an app like GSE Smart IPTV, IPTV Smarters, or TiviMate.</p>
+      </div>
+    </div>
+
+    <div class="faq-section-title">Channels & Streams</div>
+
+    <div class="faq-item">
+      <div class="faq-q">Where do the channels come from? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">
+        <p>Our Discovery Engine fetches publicly available M3U/M3U8 playlist files from known public aggregators across the internet. These playlists are created and published by their respective owners. Easyorgtv parses, deduplicates, and indexes the stream URLs — it does not create or host any of them.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Why are some channels offline? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">
+        <p>Public IPTV streams can go offline for many reasons: the broadcaster changed the URL, the stream was taken down, the source server is down, geo-restrictions apply, or the stream was temporary. Channel status changes constantly. Use the 🚩 Report button to flag dead streams, and run the Discovery Engine again to find fresh ones.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Can I add my own M3U source? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">
+        <p>Yes! Click the <strong>🕷 Discover New Streams</strong> button and paste your M3U URL into the input field. The crawler will fetch and import all channels from your source. The URL must be publicly accessible (no authentication required).</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">How many channels are available? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">
+        <p>The number varies as streams come and go. After running the full Discovery Engine against all seed sources, you can expect to discover thousands of streams covering news, sports, entertainment, music, kids content, and more from dozens of countries. The count shown in the app reflects your locally discovered and cached channels.</p>
+      </div>
+    </div>
+
+    <div class="faq-section-title">Playback</div>
+
+    <div class="faq-item">
+      <div class="faq-q">A channel won't play in my browser — what should I do? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">
+        <p>Some streams use formats not supported by all browsers, or require a dedicated IPTV player. Try these steps:</p>
+        <ol>
+          <li>Use Chrome or Safari for best HLS compatibility</li>
+          <li>Click <strong>Open in VLC</strong> to open the stream in VLC Media Player</li>
+          <li>Click <strong>Copy Stream URL</strong> and paste it into VLC, Kodi, or another player</li>
+          <li>Download the single-channel <code>.m3u</code> file and open it in any IPTV player</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">How do I use the playlist in VLC? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">
+        <p>In VLC: go to <code>Media → Open Network Stream</code> and paste the stream URL, or go to <code>Media → Open File</code> and select a downloaded <code>.m3u</code> file. For the full channel list, download the playlist from the <strong>Playlists</strong> section and open it with VLC.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Can I use the playlist in Kodi / Jellyfin / Plex? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">
+        <p>Yes. Download an M3U playlist and configure your IPTV addon (e.g. PVR IPTV Simple Client in Kodi) to use the local file or the hosted playlist URL. For Jellyfin and Emby, use the Live TV feature with the M3U source URL.</p>
+      </div>
+    </div>
+
+    <div class="faq-section-title">Privacy & Data</div>
+
+    <div class="faq-item">
+      <div class="faq-q">Does Easyorgtv collect my data? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">
+        <p>No. Easyorgtv is entirely client-side. There is no backend server, no user accounts, no tracking, no analytics. All discovered channels are stored in your browser's <code>localStorage</code> and never sent anywhere. See our <a href="privacy.html">Privacy Policy</a> for full details.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Where is my channel data stored? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">
+        <p>All discovered channel data is stored exclusively in your browser's <code>localStorage</code> under the key <code>easyorgtv_channels</code>. It stays on your device. Clearing your browser's site data will remove it. To back it up, use the M3U export feature.</p>
+      </div>
+    </div>
+
+    <div class="faq-section-title">Technical</div>
+
+    <div class="faq-item">
+      <div class="faq-q">Can I self-host Easyorgtv? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">
+        <p>Yes! Since it's pure HTML/CSS/JS, you can host it anywhere — GitHub Pages, Netlify, Vercel, a simple Apache/Nginx server, or even just open <code>index.html</code> locally in your browser. Clone the repository and you're done.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">What are the Node.js scripts for? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">
+        <p>The <code>scripts/</code> folder contains optional Node.js utilities for power users and contributors: <code>crawl.js</code> for server-side discovery, <code>validate.js</code> for batch stream health checking, and <code>generate.js</code> for generating M3U files from the channel database. These are not required to use the app.</p>
+      </div>
+    </div>
+
+    <div class="faq-item" id="contact">
+      <div class="faq-q">How do I contact the team? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">
+        <p>For general questions: open a <a href="https://github.com/Easyorgtv/easyorgtv/discussions" target="_blank">GitHub Discussion</a>.<br/>
+        For bugs / feature requests: <a href="https://github.com/Easyorgtv/easyorgtv/issues" target="_blank">GitHub Issues</a>.<br/>
+        For legal / DMCA matters: <a href="mailto:legal@easyorgtv.net">legal@easyorgtv.net</a>.<br/>
+        For general support: <a href="mailto:support@easyorgtv.net">support@easyorgtv.net</a>.</p>
+      </div>
+    </div>
+
+  </article>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-bottom container">
+    <p>© 2024 Easyorgtv · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="dmca.html">DMCA</a></p>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement;
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+</script>
+</body>
+</html>

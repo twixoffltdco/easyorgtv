@@ -1,0 +1,23 @@
+{
+  "name": "easyorgtv",
+  "version": "1.0.0",
+  "description": "Free IPTV channels discovered from all over the internet",
+  "main": "index.html",
+  "scripts": {
+    "crawl": "node scripts/crawl.js",
+    "validate": "node scripts/validate.js",
+    "generate": "node scripts/generate.js",
+    "format": "node scripts/format.js --sort name --dedup",
+    "build": "node scripts/crawl.js && node scripts/validate.js --remove-dead && node scripts/generate.js",
+    "serve": "npx serve ."
+  },
+  "keywords": ["iptv", "m3u", "streams", "tv", "live-tv", "discovery"],
+  "author": "Easyorgtv Contributors",
+  "license": "Unlicense",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Easyorgtv/easyorgtv.git"
+  },
+  "homepage": "https://easyorgtv.github.io",
+  "engines": { "node": ">=14.0.0" }
+}

@@ -1,0 +1,25 @@
+#EXTM3U x-tvg-url=""
+
+#EXTINF:-1 tvg-id="BBCNews.uk" tvg-name="BBC News" tvg-logo="" tvg-country="GB" tvg-language="English" group-title="News",BBC News
+https://vs-hls-push-uk-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/pc_hd_abr_v2.m3u8
+
+#EXTINF:-1 tvg-id="France24English.fr" tvg-name="France 24 (EN)" tvg-logo="" tvg-country="FR" tvg-language="English" group-title="News",France 24 (EN)
+https://livestream.francemedias.com/france24-en/ngrp:france24_en_all/master_2000.m3u8
+
+#EXTINF:-1 tvg-id="DWEnglish.de" tvg-name="DW English" tvg-logo="" tvg-country="DE" tvg-language="English" group-title="News",DW English
+https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8
+
+#EXTINF:-1 tvg-id="NASAtv.us" tvg-name="NASA TV" tvg-logo="" tvg-country="US" tvg-language="English" group-title="Documentary",NASA TV
+https://ntv1.akamaized.net/hls/live/2014075/NASA-NTV1-HLS/master.m3u8
+
+#EXTINF:-1 tvg-id="NHKWorld.jp" tvg-name="NHK World Japan" tvg-logo="" tvg-country="JP" tvg-language="English" group-title="News",NHK World Japan
+https://nhkwlive-ojp.akamaized.net/hls/live/2003459/nhkwlive-ojp-en/index.m3u8
+
+#EXTINF:-1 tvg-id="CNNInternational.us" tvg-name="CNN International" tvg-logo="" tvg-country="US" tvg-language="English" group-title="News",CNN International
+https://cnn-cnninternational-1-eu.samsung.wurl.tv/manifest/playlist.m3u8
+
+#EXTINF:-1 tvg-id="Euronews.gb" tvg-name="Euronews English" tvg-logo="" tvg-country="GB" tvg-language="English" group-title="News",Euronews English
+https://euronews-euronews-worldwide-1-gb.samsung.wurl.tv/manifest/playlist.m3u8
+
+#EXTINF:-1 tvg-id="RedBullTV.at" tvg-name="Red Bull TV" tvg-logo="" tvg-country="AT" tvg-language="English" group-title="Sports",Red Bull TV
+https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8

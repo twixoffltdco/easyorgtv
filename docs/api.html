@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>API Reference — Easyorgtv</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../assets/style.css"/>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="logo"><span class="logo-icon">📡</span><span class="logo-text">Easy<strong>org</strong>tv</span></a>
+    <nav class="main-nav">
+      <a href="../index.html" class="nav-link">Channels</a>
+      <a href="index.html" class="nav-link">Docs</a>
+      <a href="faq.html" class="nav-link">FAQ</a>
+      <a href="guide.html" class="nav-link">Guide</a>
+    </nav>
+    <div class="header-actions">
+      <a href="https://github.com/Easyorgtv/easyorgtv" target="_blank" class="btn-outline">⭐ GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar">
+    <div class="docs-nav-title">Documentation</div>
+    <nav class="docs-nav">
+      <a href="index.html">📖 Overview</a>
+      <a href="guide.html">🚀 Quick Start</a>
+      <a href="api.html" class="active">🔌 API Reference</a>
+      <a href="faq.html">❓ FAQ</a>
+      <a href="terms.html">📜 Terms of Service</a>
+      <a href="privacy.html">🔒 Privacy Policy</a>
+      <a href="dmca.html">⚖ DMCA / Takedown</a>
+      <a href="disclaimer.html">⚠ Disclaimer</a>
+    </nav>
+  </aside>
+  <article class="docs-content">
+    <h1>🔌 API Reference</h1>
+    <p class="page-meta">JavaScript browser API · Node.js scripts · M3U format spec</p>
+
+    <div class="callout info">ℹ Easyorgtv exposes a global <code>window.EasyorgTV</code> object in the browser for programmatic access. Node.js utilities are in the <code>scripts/</code> folder.</div>
+
+    <h2>Browser JavaScript API</h2>
+    <p>The app exposes <code>window.EasyorgTV</code> for scripting from the browser console or external scripts.</p>
+
+    <h3>EasyorgTV.getChannels()</h3>
+    <p>Returns the full array of all discovered channels.</p>
+    <pre><code>const channels = EasyorgTV.getChannels();
+console.log(channels.length); // e.g. 2847
+
+// Channel object shape:
+{
+  id: "ch-1a2b3c",
+  name: "BBC News",
+  country: "gb",
+  category: "news",
+  url: "https://...",
+  logo: "https://...",
+  status: "online",
+  source: "Free-TV",
+  added: 1704067200000,
+  languages: ["en"],
+  tvg_id: "BBCNews.uk",
+  tvg_name: "BBC News"
+}</code></pre>
+
+    <h3>EasyorgTV.getFiltered()</h3>
+    <p>Returns the currently filtered/sorted channel array (reflects active search + filters).</p>
+    <pre><code>const visible = EasyorgTV.getFiltered();
+console.log(`Showing ${visible.length} channels`);</code></pre>
+
+    <h3>EasyorgTV.exportM3U()</h3>
+    <p>Generates and returns a full M3U playlist string of all discovered channels.</p>
+    <pre><code>const m3u = EasyorgTV.exportM3U();
+// #EXTM3U x-tvg-url=""
+// #EXTINF:-1 tvg-id="BBCNews.uk" ...</code></pre>
+
+    <h3>EasyorgTV.importM3U(text, label)</h3>
+    <p>Parses an M3U string and imports new channels into the local database. Returns count of newly imported channels.</p>
+    <pre><code>const text = await fetch('https://example.com/list.m3u').then(r => r.text());
+const count = EasyorgTV.importM3U(text, 'My Source');
+console.log(`Imported ${count} new channels`);</code></pre>
+
+    <h3>EasyorgTV.clearAll()</h3>
+    <p>Clears all discovered channels from local storage and resets to demo seed.</p>
+    <pre><code>EasyorgTV.clearAll();</code></pre>
+
+    <h2>Node.js Scripts</h2>
+
+    <h3>scripts/crawl.js — Discovery</h3>
+    <pre><code>node scripts/crawl.js
+node scripts/crawl.js --country gb --category news
+node scripts/crawl.js --source https://example.com/playlist.m3u</code></pre>
+
+    <h3>scripts/validate.js — Stream Health Check</h3>
+    <pre><code>node scripts/validate.js
+node scripts/validate.js --input streams/gb.m3u --remove-dead
+# Options: --timeout 5000  --concurrency 10</code></pre>
+
+    <h3>scripts/generate.js — Playlist Generator</h3>
+    <pre><code>node scripts/generate.js
+# Generates streams/{country}.m3u and streams/categories/{cat}.m3u</code></pre>
+
+    <h3>scripts/format.js — Data Normalizer</h3>
+    <pre><code>node scripts/format.js --sort name --dedup</code></pre>
+
+    <h2>M3U Format</h2>
+    <pre><code>#EXTM3U x-tvg-url=""
+
+#EXTINF:-1 tvg-id="BBCNews.uk" tvg-name="BBC News" \
+  tvg-logo="https://example.com/logo.png" \
+  tvg-country="GB" tvg-language="English" \
+  group-title="News",BBC News
+https://stream-url.example.com/live.m3u8</code></pre>
+
+    <table>
+      <tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
+      <tr><td><code>tvg-id</code></td><td>string</td><td>Unique channel ID for EPG matching</td></tr>
+      <tr><td><code>tvg-name</code></td><td>string</td><td>Channel name for EPG lookup</td></tr>
+      <tr><td><code>tvg-logo</code></td><td>URL</td><td>Channel logo image URL</td></tr>
+      <tr><td><code>tvg-country</code></td><td>ISO 3166-1</td><td>Two-letter country code (uppercase)</td></tr>
+      <tr><td><code>tvg-language</code></td><td>string</td><td>Primary language of the channel</td></tr>
+      <tr><td><code>group-title</code></td><td>string</td><td>Category for playlist organizers</td></tr>
+    </table>
+
+    <h2>Playlist URL Patterns</h2>
+    <table>
+      <tr><th>URL</th><th>Contents</th></tr>
+      <tr><td><code>/streams/index.m3u</code></td><td>All channels</td></tr>
+      <tr><td><code>/streams/{country}.m3u</code></td><td>By country (e.g. gb.m3u)</td></tr>
+      <tr><td><code>/streams/categories/{cat}.m3u</code></td><td>By category (e.g. news.m3u)</td></tr>
+    </table>
+  </article>
+</div>
+<footer class="site-footer">
+  <div class="footer-bottom container">
+    <p>© 2024 Easyorgtv · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="dmca.html">DMCA</a></p>
+  </div>
+</footer>
+</body>
+</html>

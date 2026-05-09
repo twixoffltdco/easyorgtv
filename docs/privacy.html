@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Privacy Policy — Easyorgtv</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../assets/style.css"/>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="logo"><span class="logo-icon">📡</span><span class="logo-text">Easy<strong>org</strong>tv</span></a>
+    <nav class="main-nav">
+      <a href="../index.html" class="nav-link">Channels</a>
+      <a href="index.html" class="nav-link">Docs</a>
+      <a href="faq.html" class="nav-link">FAQ</a>
+      <a href="guide.html" class="nav-link">Guide</a>
+    </nav>
+    <div class="header-actions">
+      <a href="https://github.com/Easyorgtv/easyorgtv" target="_blank" class="btn-outline">⭐ GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar">
+    <div class="docs-nav-title">Documentation</div>
+    <nav class="docs-nav">
+      <a href="index.html">📖 Overview</a>
+      <a href="guide.html">🚀 Quick Start</a>
+      <a href="api.html">🔌 API Reference</a>
+      <a href="faq.html">❓ FAQ</a>
+      <a href="terms.html">📜 Terms of Service</a>
+      <a href="privacy.html" class="active">🔒 Privacy Policy</a>
+      <a href="dmca.html">⚖ DMCA / Takedown</a>
+      <a href="disclaimer.html">⚠ Disclaimer</a>
+    </nav>
+  </aside>
+  <article class="docs-content">
+    <h1>🔒 Privacy Policy</h1>
+    <p class="page-meta">Last updated: January 1, 2024</p>
+
+    <div class="callout info">ℹ <strong>Short version:</strong> Easyorgtv is entirely client-side. We collect no personal data, run no analytics, have no user accounts, and no server ever receives your information. Everything stays on your device.</div>
+
+    <h2>1. Who We Are</h2>
+    <p>Easyorgtv is an open-source IPTV discovery platform. The project is maintained on GitHub at <a href="https://github.com/Easyorgtv/easyorgtv" target="_blank">github.com/Easyorgtv/easyorgtv</a>.</p>
+
+    <h2>2. Data We Collect</h2>
+    <p><strong>We collect zero personal data.</strong> Specifically:</p>
+    <ul>
+      <li>❌ No user accounts or registration</li>
+      <li>❌ No cookies (of any kind)</li>
+      <li>❌ No analytics or tracking scripts</li>
+      <li>❌ No server-side logging</li>
+      <li>❌ No IP address collection</li>
+      <li>❌ No device fingerprinting</li>
+      <li>❌ No advertising or ad networks</li>
+      <li>❌ No third-party data brokers</li>
+    </ul>
+
+    <h2>3. Local Storage</h2>
+    <p>The application uses your browser's <code>localStorage</code> API to store:</p>
+    <ul>
+      <li><code>easyorgtv_channels</code> — discovered channel data (names, URLs, metadata)</li>
+      <li><code>easyorgtv_settings</code> — your UI preferences (theme, view mode)</li>
+    </ul>
+    <p>This data is stored <strong>exclusively on your device</strong>. It is never transmitted to any server, shared with any third party, or accessible by anyone other than you. You can delete it at any time by clearing your browser's site data or using your browser's developer tools.</p>
+
+    <h2>4. CORS Proxies</h2>
+    <p>The discovery engine fetches M3U playlist files from third-party sources via public CORS proxy services. When this happens:</p>
+    <ul>
+      <li>The CORS proxy receives the target URL you are fetching (e.g., a public M3U file)</li>
+      <li>The proxy may log this request according to its own privacy policy</li>
+      <li>Your IP address may be visible to the proxy service</li>
+    </ul>
+    <p>We use well-known public CORS proxies. Fetched URLs are always publicly accessible M3U playlists, never personal data. If you are concerned about proxy logging, consider self-hosting a CORS proxy or using the Node.js scripts directly.</p>
+
+    <h2>5. Third-Party Streams</h2>
+    <p>When you play a stream discovered by Easyorgtv, your browser connects directly to the stream's server. That server may log your IP address and viewing activity according to its own privacy practices. Easyorgtv has no control over and takes no responsibility for third-party stream providers' data practices.</p>
+
+    <h2>6. GitHub</h2>
+    <p>The Easyorgtv source code is hosted on GitHub. If you visit our GitHub repository, GitHub's privacy policy applies. GitHub may collect usage data per their policies, which are independent of ours.</p>
+
+    <h2>7. Children's Privacy</h2>
+    <p>Easyorgtv is not directed at children under 13. We do not knowingly collect any information from children. Since we collect no data at all, there is no specific risk — but parents and guardians should be aware of what content their children access through IPTV streams.</p>
+
+    <h2>8. Your Rights</h2>
+    <p>Since we hold no personal data, there is nothing for us to delete, correct, or provide to you. All data Easyorgtv stores is in your own browser's localStorage and is fully under your control. You can:</p>
+    <ul>
+      <li>View it: Open browser DevTools → Application → Local Storage → your site</li>
+      <li>Delete it: Clear site data in browser settings, or use <code>localStorage.clear()</code> in the browser console</li>
+      <li>Export it: Use the M3U export feature to save your channel list</li>
+    </ul>
+
+    <h2>9. Changes to This Policy</h2>
+    <p>We may update this Privacy Policy from time to time. Changes will be noted by updating the "Last updated" date above. Since we collect no data, significant changes are unlikely — but we commit to transparency.</p>
+
+    <h2>10. Contact</h2>
+    <p>For privacy-related questions: <a href="mailto:privacy@easyorgtv.net">privacy@easyorgtv.net</a></p>
+  </article>
+</div>
+<footer class="site-footer">
+  <div class="footer-bottom container">
+    <p>© 2024 Easyorgtv · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="dmca.html">DMCA</a></p>
+  </div>
+</footer>
+</body>
+</html>

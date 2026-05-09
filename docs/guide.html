@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>User Guide — Easyorgtv</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../assets/style.css"/>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="logo"><span class="logo-icon">📡</span><span class="logo-text">Easy<strong>org</strong>tv</span></a>
+    <nav class="main-nav">
+      <a href="../index.html" class="nav-link">Channels</a>
+      <a href="index.html" class="nav-link">Docs</a>
+      <a href="faq.html" class="nav-link">FAQ</a>
+      <a href="guide.html" class="nav-link active">Guide</a>
+    </nav>
+    <div class="header-actions">
+      <a href="https://github.com/Easyorgtv/easyorgtv" target="_blank" class="btn-outline">⭐ GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar">
+    <div class="docs-nav-title">Documentation</div>
+    <nav class="docs-nav">
+      <a href="index.html">📖 Overview</a>
+      <a href="guide.html" class="active">🚀 Quick Start</a>
+      <a href="api.html">🔌 API Reference</a>
+      <a href="faq.html">❓ FAQ</a>
+      <a href="terms.html">📜 Terms of Service</a>
+      <a href="privacy.html">🔒 Privacy Policy</a>
+      <a href="dmca.html">⚖ DMCA / Takedown</a>
+      <a href="disclaimer.html">⚠ Disclaimer</a>
+    </nav>
+  </aside>
+  <article class="docs-content">
+    <h1>🚀 User Guide</h1>
+    <p class="page-meta">Get up and running with Easyorgtv in minutes.</p>
+
+    <h2>Step 1 — Open Easyorgtv</h2>
+    <p>Navigate to <a href="../index.html">easyorgtv</a> in your browser. The app loads instantly — no installation, no account required. A seed set of demo channels is shown immediately while the discovery engine waits for your command.</p>
+
+    <h2>Step 2 — Discover Channels</h2>
+    <p>Click the <strong>🕷 Discover New Streams</strong> button in the search bar. The Discovery Engine will:</p>
+    <ol>
+      <li>Connect to known public M3U sources via CORS proxies</li>
+      <li>Parse all channel metadata (<code>#EXTINF</code> directives)</li>
+      <li>Deduplicate entries by stream URL</li>
+      <li>Show you the results before importing</li>
+    </ol>
+    <p>You can optionally filter discovery by <strong>country</strong> or <strong>category</strong>, or paste a custom M3U URL to import from a specific source.</p>
+
+    <div class="callout info">ℹ Discovery may take 30–120 seconds depending on your internet speed and CORS proxy response times. All processing happens in your browser.</div>
+
+    <h2>Step 3 — Browse & Search</h2>
+    <p>Once channels are imported you can:</p>
+    <ul>
+      <li><strong>Search</strong> — type in the search box to filter by name, country, or category instantly</li>
+      <li><strong>Filter by Country</strong> — select a country flag from the dropdown</li>
+      <li><strong>Filter by Category</strong> — news, sports, movies, music, kids, documentary, entertainment…</li>
+      <li><strong>Filter by Status</strong> — online, offline, or unknown</li>
+      <li><strong>Sort</strong> — by name, country, category, or status</li>
+      <li><strong>Switch view</strong> — grid or list layout using the ⊞ / ☰ buttons</li>
+    </ul>
+
+    <h2>Step 4 — Watch a Channel</h2>
+    <p>Click any channel card to open the built-in player. Easyorgtv attempts native HLS playback in your browser. If the stream cannot play directly:</p>
+    <ul>
+      <li>Click <strong>Open in VLC</strong> to launch VLC with the stream URL</li>
+      <li>Click <strong>Copy Stream URL</strong> and paste into any media player</li>
+      <li>Click <strong>Download M3U</strong> to get a single-channel playlist file</li>
+    </ul>
+
+    <h2>Step 5 — Export Playlists</h2>
+    <p>Scroll to the <strong>M3U Playlists</strong> section on the home page. You can:</p>
+    <ul>
+      <li>Download the <strong>All Channels</strong> M3U for your entire discovered library</li>
+      <li>Individual channel M3U files from each channel card (⬇ M3U button)</li>
+    </ul>
+    <p>Use downloaded M3U files in: VLC, Kodi (PVR IPTV Simple Client), Jellyfin, Emby, GSE Smart IPTV, IPTV Smarters, TiviMate, Perfect Player, and more.</p>
+
+    <h2>Adding a Custom M3U Source</h2>
+    <p>If you have your own M3U playlist URL:</p>
+    <ol>
+      <li>Click <strong>🕷 Discover New Streams</strong></li>
+      <li>Paste the URL into the input field (e.g. <code>https://example.com/my-playlist.m3u</code>)</li>
+      <li>Optionally set country/category filters</li>
+      <li>Click <strong>Start Discovery</strong></li>
+    </ol>
+
+    <div class="callout warn">⚠ The M3U URL must be publicly accessible without authentication. Private or password-protected playlists cannot be fetched by the browser crawler.</div>
+
+    <h2>Node.js Scripts (Advanced)</h2>
+    <p>For power users, the <code>scripts/</code> folder provides CLI tools:</p>
+    <pre><code># Install dependencies
+npm install
+
+# Discover streams from all seed sources
+node scripts/crawl.js
+
+# Validate stream URLs (check if online)
+node scripts/validate.js --input streams/index.m3u
+
+# Generate per-country playlists
+node scripts/generate.js
+
+# Format and normalize channel data
+node scripts/format.js</code></pre>
+
+    <h2>Self-Hosting</h2>
+    <p>To run Easyorgtv on your own server:</p>
+    <pre><code># Clone the repository
+git clone https://github.com/Easyorgtv/easyorgtv.git
+cd easyorgtv
+
+# Option 1: Open directly in browser (no server needed)
+open index.html
+
+# Option 2: Serve with Node.js
+npx serve .
+
+# Option 3: Serve with Python
+python3 -m http.server 8080
+
+# Option 4: Deploy to GitHub Pages
+# Push to a gh-pages branch — it just works.</code></pre>
+
+    <h2>Keyboard Shortcuts</h2>
+    <table>
+      <tr><th>Key</th><th>Action</th></tr>
+      <tr><td><code>Esc</code></td><td>Close player / modal</td></tr>
+      <tr><td><code>Ctrl + /</code></td><td>Focus search bar</td></tr>
+      <tr><td>Space</td><td>Play / pause (when player is focused)</td></tr>
+      <tr><td>← →</td><td>Seek video (when player is focused)</td></tr>
+    </table>
+
+    <h2>Troubleshooting</h2>
+    <h3>Discovery fails with no channels found</h3>
+    <p>CORS proxies can be unreliable or rate-limited. Wait a few minutes and try again, or try with a custom M3U URL.</p>
+
+    <h3>Video won't play in Firefox</h3>
+    <p>Firefox has limited native HLS support. Copy the stream URL and use VLC or another player.</p>
+
+    <h3>Channels disappeared after browser update</h3>
+    <p>Some browsers clear <code>localStorage</code> on updates or when in private mode. Export your playlist as M3U before clearing browser data.</p>
+
+    <h3>Storage is full</h3>
+    <p>Browser <code>localStorage</code> is limited to ~5–10MB. If full, the app will automatically trim older channels. Export important channels first.</p>
+  </article>
+</div>
+<footer class="site-footer">
+  <div class="footer-bottom container">
+    <p>© 2024 Easyorgtv · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="dmca.html">DMCA</a></p>
+  </div>
+</footer>
+</body>
+</html>
